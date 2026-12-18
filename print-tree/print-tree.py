@@ -98,6 +98,30 @@ indentation = 4
 #             line
 #
 def walkdir(start, typ):
+    """Print a directory tree
+
+      print dir tree..e.g.
+        print-tree.py
+                print-tree.sh
+        root_dir_test/
+            print-tree.py
+            level1/
+            level2/
+                print-tree.sh
+            level3/
+                level4/
+
+
+      Parameters:
+        start (<String>) : starting directory
+        typ (<String>) : Filter for file types
+
+      Returns
+        None
+
+      Raises
+        IOError: An error occurred accessing the smalltable.
+      """
     # f"{project_name}" if export_path is None else export_path
     if typ is None:
         print("Found None")
@@ -117,14 +141,18 @@ def walkdir(start, typ):
         print("dirs:", dirs)
         print("files:", files)
         print("level:", level)
-
         # print("Creating tree\n\n")
-        # select file name
-        for file in files:
-            # check the extension of files
-            if file.endswith(file_name_filter):
-                # print whole path of files
-                # print(os.path.join(root, file))
+        if not files:
+            print("Found a dir:", dirs)
+            for direct in dirs:
+                print(''.join([indent, direct]))
+        else:
+            for file in files:
+                print("Found file:", file)
+                # check the extension of files
+                # if file.endswith(file_name_filter):
+                    # print whole path of files
+                    # print(os.path.join(root, file))
                 print(''.join([indent,file]))
 
 

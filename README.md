@@ -35,3 +35,4 @@ Another option would be to create bash alias to make the call.  E.g.
 `alias pythonscript='python ./pythonscript.py`
 
 So each folder will contain the python srcipt along with a bash shell script to make python call.
+
